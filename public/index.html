@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LuxeShop – Premium Shopping Experience</title>
+  <meta name="description"
+    content="Discover premium products at LuxeShop. Shop electronics, fashion, home decor and more with fast delivery." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo">
+      <span class="logo-icon">⚡</span>
+      <span class="logo-text">LuxeShop</span>
+    </div>
+    <div class="nav-search">
+      <input type="text" id="searchInput" placeholder="Search products..." autocomplete="off" />
+      <button class="search-btn" onclick="handleSearch()">🔍</button>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-btn wishlist-btn" onclick="toggleWishlist()" title="Wishlist">
+        ❤️ <span id="wishlistCount" class="badge">0</span>
+      </button>
+      <button class="nav-btn cart-btn" onclick="toggleCart()" title="Cart">
+        🛒 <span id="cartCount" class="badge">0</span>
+      </button>
+      <button class="nav-btn" onclick="toggleTheme()" id="themeBtn" title="Toggle theme">🌙</button>
+    </div>
+    <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-search">
+      <input type="text" id="mobileSearchInput" placeholder="Search products..." />
+      <button onclick="handleMobileSearch()">🔍</button>
+    </div>
+    <div class="mobile-nav-links">
+      <a href="#" onclick="filterByCategory('all');toggleMobileMenu()">All Products</a>
+      <a href="#" onclick="filterByCategory('electronics');toggleMobileMenu()">Electronics</a>
+      <a href="#" onclick="filterByCategory('fashion');toggleMobileMenu()">Fashion</a>
+      <a href="#" onclick="filterByCategory('home');toggleMobileMenu()">Home & Living</a>
+      <a href="#" onclick="filterByCategory('sports');toggleMobileMenu()">Sports</a>
+      <a href="#" onclick="filterByCategory('beauty');toggleMobileMenu()">Beauty</a>
+    </div>
+  </div>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="heroSection">
+    <div class="hero-bg-orbs">
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="orb orb3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">✨ New Season Collection</div>
+      <h1 class="hero-title">
+        Shop The <span class="gradient-text">Future</span><br />
+        Of Fashion & Tech
+      </h1>
+      <p class="hero-subtitle">Discover curated premium products with lightning-fast delivery and exclusive deals</p>
+      <div class="hero-cta">
+        <button class="btn-primary" onclick="scrollToProducts()">Shop Now →</button>
+        <button class="btn-secondary" onclick="filterByCategory('electronics')">Explore Deals</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">50K+</span><span class="stat-label">Products</span></div>
+        <div class="stat"><span class="stat-num">1M+</span><span class="stat-label">Customers</span></div>
+        <div class="stat"><span class="stat-num">4.9★</span><span class="stat-label">Rating</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card floating">
+        <div class="hero-card-img">📱</div>
+        <div>
+          <div class="hero-card-name">iPhone 16 Pro</div>
+          <div class="hero-card-price">$999</div>
+        </div>
+      </div>
+      <div class="hero-card floating delay1">
+        <div class="hero-card-img">👟</div>
+        <div>
+          <div class="hero-card-name">Air Max 2025</div>
+          <div class="hero-card-price">$180</div>
+        </div>
+      </div>
+      <div class="hero-card floating delay2">
+        <div class="hero-card-img">⌚</div>
+        <div>
+          <div class="hero-card-name">Smart Watch</div>
+          <div class="hero-card-price">$299</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES BAR -->
+  <section class="categories-bar" id="productsSection">
+    <div class="categories-scroll">
+      <button class="cat-pill active" id="cat-all" onclick="filterByCategory('all')">🛍️ All</button>
+      <button class="cat-pill" id="cat-electronics" onclick="filterByCategory('electronics')">📱 Electronics</button>
+      <button class="cat-pill" id="cat-fashion" onclick="filterByCategory('fashion')">👗 Fashion</button>
+      <button class="cat-pill" id="cat-home" onclick="filterByCategory('home')">🏠 Home & Living</button>
+      <button class="cat-pill" id="cat-sports" onclick="filterByCategory('sports')">⚽ Sports</button>
+      <button class="cat-pill" id="cat-beauty" onclick="filterByCategory('beauty')">💄 Beauty</button>
+    </div>
+  </section>
+
+  <!-- FILTERS & SORT -->
+  <div class="filters-bar">
+    <div class="filters-left">
+      <span class="results-count" id="resultsCount">Showing 24 products</span>
+    </div>
+    <div class="filters-right">
+      <select class="filter-select" id="sortSelect" onchange="sortProducts()">
+        <option value="default">Sort: Featured</option>
+        <option value="price-low">Price: Low to High</option>
+        <option value="price-high">Price: High to Low</option>
+        <option value="rating">Top Rated</option>
+        <option value="newest">Newest</option>
+      </select>
+      <select class="filter-select" id="priceFilter" onchange="applyPriceFilter()">
+        <option value="all">All Prices</option>
+        <option value="0-50">Under $50</option>
+        <option value="50-150">$50 – $150</option>
+        <option value="150-500">$150 – $500</option>
+        <option value="500+">$500+</option>
+      </select>
+      <div class="view-toggle">
+        <button class="view-btn active" id="gridView" onclick="setView('grid')" title="Grid view">▦</button>
+        <button class="view-btn" id="listView" onclick="setView('list')" title="List view">☰</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS GRID -->
+  <main class="products-container" id="productsGrid">
+    <!-- products injected by JS -->
+  </main>
+
+  <!-- EMPTY STATE -->
+  <div class="empty-state" id="emptyState" style="display:none">
+    <div class="empty-icon">🔍</div>
+    <h3>No products found</h3>
+    <p>Try a different search or category</p>
+    <button class="btn-primary" onclick="filterByCategory('all')">Browse All</button>
+  </div>
+
+  <!-- FEATURED BANNER -->
+  <section class="promo-banner">
+    <div class="promo-content">
+      <div class="promo-badge">🔥 Limited Time</div>
+      <h2>Summer Sale — Up to <span class="promo-highlight">70% OFF</span></h2>
+      <p>Don't miss out on our biggest sale of the year. Thousands of items discounted.</p>
+      <button class="btn-primary" onclick="filterByCategory('fashion')">Shop the Sale</button>
+    </div>
+    <div class="promo-visual">🎁</div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features-section">
+    <div class="feature-card">
+      <div class="feature-icon">🚀</div>
+      <h3>Fast Delivery</h3>
+      <p>Free shipping on orders over $50. 2-day express available.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔒</div>
+      <h3>Secure Payment</h3>
+      <p>256-bit SSL encryption. Pay with card, UPI, or wallet.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">↩️</div>
+      <h3>Easy Returns</h3>
+      <p>30-day hassle-free return policy. No questions asked.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎧</div>
+      <h3>24/7 Support</h3>
+      <p>Chat, email and phone support around the clock.</p>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter-section">
+    <div class="newsletter-content">
+      <h2>Stay in the Loop</h2>
+      <p>Subscribe for exclusive deals, new arrivals and style tips</p>
+      <div class="newsletter-form">
+        <input type="email" id="emailInput" placeholder="Enter your email address" />
+        <button class="btn-primary" onclick="subscribeNewsletter()">Subscribe</button>
+      </div>
+      <div id="newsletterMsg" class="newsletter-msg" style="display:none"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">⚡ LuxeShop</div>
+        <p>Your premium destination for fashion, tech, and lifestyle products.</p>
+        <div class="social-links">
+          <a href="#" class="social-link">𝕏</a>
+          <a href="#" class="social-link">f</a>
+          <a href="#" class="social-link">📷</a>
+          <a href="#" class="social-link">in</a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Shop</h4>
+        <a href="#" onclick="filterByCategory('electronics')">Electronics</a>
+        <a href="#" onclick="filterByCategory('fashion')">Fashion</a>
+        <a href="#" onclick="filterByCategory('home')">Home & Living</a>
+        <a href="#" onclick="filterByCategory('sports')">Sports</a>
+        <a href="#" onclick="filterByCategory('beauty')">Beauty</a>
+      </div>
+      <div class="footer-links">
+        <h4>Help</h4>
+        <a href="#">FAQ</a>
+        <a href="#">Shipping Policy</a>
+        <a href="#">Return Policy</a>
+        <a href="#">Track Order</a>
+        <a href="#">Contact Us</a>
+      </div>
+      <div class="footer-links">
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Blog</a>
+        <a href="#">Press</a>
+        <a href="#">Affiliates</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 LuxeShop. All rights reserved.</p>
+      <div class="payment-icons">💳 🏦 📱 💰</div>
+    </div>
+  </footer>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h2>🛒 Your Cart</h2>
+      <button class="close-btn" onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <!-- filled by JS -->
+    </div>
+    <div class="cart-empty" id="cartEmpty">
+      <div class="empty-icon">🛒</div>
+      <p>Your cart is empty</p>
+      <button class="btn-primary" onclick="toggleCart()">Start Shopping</button>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-summary">
+        <div class="summary-row"><span>Subtotal</span><span id="cartSubtotal">$0</span></div>
+        <div class="summary-row"><span>Shipping</span><span id="cartShipping">Free</span></div>
+        <div class="summary-row discount-row" id="discountRow" style="display:none">
+          <span>Discount</span><span id="discountAmt" class="discount-text">-$0</span>
+        </div>
+        <div class="summary-row total-row"><span>Total</span><span id="cartTotal">$0</span></div>
+      </div>
+      <div class="coupon-section">
+        <input type="text" id="couponInput" placeholder="Coupon code (try SAVE10)" />
+        <button onclick="applyCoupon()">Apply</button>
+      </div>
+      <div id="couponMsg" class="coupon-msg" style="display:none"></div>
+      <button class="btn-checkout" onclick="proceedToCheckout()">Checkout →</button>
+      <button class="btn-clear" onclick="clearCart()">Clear Cart</button>
+    </div>
+  </div>
+
+  <!-- WISHLIST SIDEBAR -->
+  <div class="wishlist-overlay" id="wishlistOverlay" onclick="toggleWishlist()"></div>
+  <div class="wishlist-sidebar" id="wishlistSidebar">
+    <div class="cart-header">
+      <h2>❤️ Wishlist</h2>
+      <button class="close-btn" onclick="toggleWishlist()">✕</button>
+    </div>
+    <div class="cart-items" id="wishlistItems">
+      <!-- filled by JS -->
+    </div>
+    <div class="cart-empty" id="wishlistEmpty">
+      <div class="empty-icon">❤️</div>
+      <p>Your wishlist is empty</p>
+      <button class="btn-primary" onclick="toggleWishlist()">Explore Products</button>
+    </div>
+  </div>
+
+  <!-- PRODUCT MODAL -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+  <div class="product-modal" id="productModal">
+    <button class="close-btn modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-content" id="modalContent">
+      <!-- filled by JS -->
+    </div>
+  </div>
+
+  <!-- CHECKOUT MODAL -->
+  <div class="modal-overlay" id="checkoutOverlay" onclick="closeCheckout()"></div>
+  <div class="checkout-modal" id="checkoutModal">
+    <button class="close-btn modal-close" onclick="closeCheckout()">✕</button>
+    <div class="checkout-content">
+      <div class="checkout-steps">
+        <div class="step active" id="step1Indicator">1. Details</div>
+        <div class="step-divider">→</div>
+        <div class="step" id="step2Indicator">2. Payment</div>
+        <div class="step-divider">→</div>
+        <div class="step" id="step3Indicator">3. Confirm</div>
+      </div>
+
+      <!-- Step 1: Shipping -->
+      <div class="checkout-step" id="checkoutStep1">
+        <h2>Shipping Details</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>First Name *</label>
+            <input type="text" id="firstName" placeholder="John" />
+          </div>
+          <div class="form-group">
+            <label>Last Name *</label>
+            <input type="text" id="lastName" placeholder="Doe" />
+          </div>
+          <div class="form-group full">
+            <label>Email *</label>
+            <input type="email" id="checkoutEmail" placeholder="john@example.com" />
+          </div>
+          <div class="form-group full">
+            <label>Phone *</label>
+            <input type="tel" id="phone" placeholder="+1 234 567 8900" />
+          </div>
+          <div class="form-group full">
+            <label>Address *</label>
+            <input type="text" id="address" placeholder="123 Main Street" />
+          </div>
+          <div class="form-group">
+            <label>City *</label>
+            <input type="text" id="city" placeholder="New York" />
+          </div>
+          <div class="form-group">
+            <label>ZIP Code *</label>
+            <input type="text" id="zip" placeholder="10001" />
+          </div>
+          <div class="form-group full">
+            <label>Country *</label>
+            <select id="country">
+              <option>United States</option>
+              <option>United Kingdom</option>
+              <option>India</option>
+              <option>Canada</option>
+              <option>Australia</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-checkout" onclick="goToPayment()">Continue to Payment →</button>
+      </div>
+
+      <!-- Step 2: Payment -->
+      <div class="checkout-step" id="checkoutStep2" style="display:none">
+        <h2>Payment Method</h2>
+        <div class="payment-methods">
+          <label class="payment-option active" id="payCard">
+            <input type="radio" name="payment" value="card" checked onchange="selectPayment('card')" />
+            <span class="payment-icon">💳</span>
+            <span>Credit / Debit Card</span>
+          </label>
+          <label class="payment-option" id="payUPI">
+            <input type="radio" name="payment" value="upi" onchange="selectPayment('upi')" />
+            <span class="payment-icon">📱</span>
+            <span>UPI</span>
+          </label>
+          <label class="payment-option" id="payCOD">
+            <input type="radio" name="payment" value="cod" onchange="selectPayment('cod')" />
+            <span class="payment-icon">💵</span>
+            <span>Cash on Delivery</span>
+          </label>
+        </div>
+
+        <!-- Card Details -->
+        <div id="cardDetails" class="payment-form">
+          <div class="form-group full">
+            <label>Card Number</label>
+            <input type="text" id="cardNum" placeholder="1234 5678 9012 3456" maxlength="19"
+              oninput="formatCard(this)" />
+          </div>
+          <div class="form-group">
+            <label>Expiry</label>
+            <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5" oninput="formatExpiry(this)" />
+          </div>
+          <div class="form-group">
+            <label>CVV</label>
+            <input type="text" id="cardCvv" placeholder="123" maxlength="3" />
+          </div>
+          <div class="form-group full">
+            <label>Name on Card</label>
+            <input type="text" id="cardName" placeholder="John Doe" />
+          </div>
+        </div>
+
+        <!-- UPI Details -->
+        <div id="upiDetails" class="payment-form" style="display:none">
+          <div class="form-group full">
+            <label>UPI ID</label>
+            <input type="text" id="upiId" placeholder="yourname@upi" />
+          </div>
+        </div>
+
+        <!-- COD Message -->
+        <div id="codDetails" class="payment-form" style="display:none">
+          <div class="cod-message">💵 Pay in cash when your order arrives. ₹50 COD fee applies.</div>
+        </div>
+
+        <div class="checkout-nav">
+          <button class="btn-secondary" onclick="goToDetails()">← Back</button>
+          <button class="btn-checkout" onclick="placeOrder()">Place Order →</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Confirmation -->
+      <div class="checkout-step" id="checkoutStep3" style="display:none">
+        <div class="order-success">
+          <div class="success-icon">🎉</div>
+          <h2>Order Placed!</h2>
+          <p>Your order has been placed successfully.</p>
+          <div class="order-id" id="orderId"></div>
+          <div class="order-eta">📦 Estimated delivery: <strong>3–5 business days</strong></div>
+          <button class="btn-primary" onclick="closeCheckout();filterByCategory('all')">Continue Shopping</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- SCROLL TO TOP -->
+  <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
